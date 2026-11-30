@@ -1,8 +1,8 @@
-﻿# ライセンスと共通基盤の由来
+# ライセンスと共通基盤の由来
 
 ランキング演出（SYNC_Ranking） Copyright (c) 2026 VRAMの魔術師
 
-本体のソースコードは GNU General Public License v3.0（GPL-3.0-only）です。全文は [LICENSE](LICENSE) を参照してください。
+本体は GNU General Public License v3.0 only（GPL-3.0-only）です。配布バイナリに対応するソースコードは、GitHub リリースと同じタグから入手できます。[GPL ライセンス全文](LICENSE) · [GitHub リリース](https://github.com/vramwiz/SYNC_Ranking/releases)
 
 ## AviUtl ExEdit2 Plugin SDK
 

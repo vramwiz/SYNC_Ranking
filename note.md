@@ -1,4 +1,4 @@
-﻿# SYNC_Ranking 作業ノート
+# SYNC_Ranking 作業ノート
 
 ## プロジェクトの前提
 
@@ -46,4 +46,4 @@ cmd /c 'call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat" && 
 
 ## Setup
 
-`Setup` はコピー元のディレクトリを一式コピーしたもの。カタログ、バッチ、ZIP は WeatherFX 用になっている。初回配布を準備するときは、Ranking 用の設定と実際の公開日・ハッシュを別途反映する。
+`Setup\make_release_zip.bat` で `SYNC_Ranking.zip` を作成し、カタログのXXH3-128を配布する本体に合わせる。初回公開タグは `v1.0.0`。手順と依存ツールは [Setup/README.md](Setup/README.md) を参照する。
