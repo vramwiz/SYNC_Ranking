@@ -43,4 +43,4 @@ AviUtl ExEdit2 の動画内で、ランキングを1件ずつ発表できるオ�
 Copyright © 2026 VRAMの魔術師
 
 - 本体は GNU General Public License v3.0 only（GPL-3.0-only）です。[ライセンス全文](LICENSE) · [ソースコード](https://github.com/vramwiz/SYNC_Ranking)
-- AviUtl ExEdit2 Plugin SDK 由来の定義は MIT License（Copyright © 2025 Kenkun）です。[ライセンス全文](ThirdParty/LICENSE.AviUtl2-SDK.txt) · [第三者ライセンスと継承元](THIRD_PARTY_NOTICES.md)
+- [ライセンスと継承元](COMPONENT_NOTICES.md)

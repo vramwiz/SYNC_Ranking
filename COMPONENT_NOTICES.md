@@ -4,12 +4,7 @@
 
 本体は GNU General Public License v3.0 only（GPL-3.0-only）です。配布バイナリに対応するソースコードは、GitHub リリースと同じタグから入手できます。[GPL ライセンス全文](LICENSE) · [GitHub リリース](https://github.com/vramwiz/SYNC_Ranking/releases)
 
-## AviUtl ExEdit2 Plugin SDK
-
-- 著作権 Copyright (c) 2025 Kenkun
-- ライセンス MIT
-- 対象 `Source/Lib/AviUtl2FilterTypes.pas` の SDK 型定義と編集 API の ABI 宣言
-- [MIT ライセンス全文](ThirdParty/LICENSE.AviUtl2-SDK.txt)
+AviUtl2との接続には、VRAMの魔術師が作成したDelphi用SDKを使用しています。
 
 ## 継承元
 

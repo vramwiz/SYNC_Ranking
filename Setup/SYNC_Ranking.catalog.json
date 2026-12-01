@@ -18,17 +18,6 @@
                                                 }
                                             ],
                              "licenseBody":  null
-                         },
-                         {
-                             "type":  "MIT",
-                             "isCustom":  false,
-                             "copyrights":  [
-                                                {
-                                                    "years":  "2025",
-                                                    "holder":  "Kenkun"
-                                                }
-                                            ],
-                             "licenseBody":  null
                          }
                      ],
         "tags":  [
@@ -83,11 +72,7 @@
                                             },
                                             {
                                                 "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_Ranking/THIRD_PARTY_NOTICES.md"
-                                            },
-                                            {
-                                                "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_Ranking/ThirdParty/LICENSE.AviUtl2-SDK.txt"
+                                                "path":  "{pluginsDir}/SYNC_Ranking/COMPONENT_NOTICES.md"
                                             }
                                         ]
                       },

@@ -14,4 +14,4 @@ Setup\make_release_zip.bat
 Setup\make_release_zip.bat -ReleaseDirectory "D:\Release\SYNC_Ranking" -XxhsumPath "D:\Tools\xxhsum.exe"
 ```
 
-ZIPには本体、操作説明、GPLとAviUtl2 SDKのMITライセンス、第三者ライセンスの案内が入ります。同梱READMEの画像は、そのバージョンのGitHubタグを参照します。
+ZIPには本体、操作説明、GPLのライセンス情報と共通基盤の由来が入ります。同梱READMEの画像は、そのバージョンのGitHubタグを参照します。
