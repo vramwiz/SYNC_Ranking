@@ -17,7 +17,6 @@ uses
   Ranking_Marks in 'Source\Common\Ranking_Marks.pas',
   Ranking_Design in 'Source\Common\Ranking_Design.pas',
   Ranking_Renderer in 'Source\Common\Ranking_Renderer.pas',
-  Ranking_FontForm in 'Source\Plugin\Filter\Ranking_FontForm.pas',
   Ranking_DataForm in 'Source\Plugin\Filter\Ranking_DataForm.pas',
   Ranking_Parameters in 'Source\Plugin\Filter\Ranking_Parameters.pas',
   SYNC_Ranking_MediaPlugin in 'Source\Plugin\Filter\SYNC_Ranking_MediaPlugin.pas';

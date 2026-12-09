@@ -1,92 +1,100 @@
 [
-    {
-        "id":  "VRAMWIZ.SYNC_Ranking",
-        "name":  "ランキング演出",
-        "type":  "フィルタプラグイン",
-        "summary":  "文字や画像を使い、動画の中でランキングを順位ごとに発表",
-        "description":  "https://raw.githubusercontent.com/vramwiz/SYNC_Ranking/main/README.md",
-        "author":  "VRAMの魔術師",
-        "repoURL":  "https://github.com/vramwiz/SYNC_Ranking/",
-        "licenses":  [
-                         {
-                             "type":  "GPL-3.0-only",
-                             "isCustom":  false,
-                             "copyrights":  [
-                                                {
-                                                    "years":  "2026",
-                                                    "holder":  "VRAMの魔術師"
-                                                }
-                                            ],
-                             "licenseBody":  null
-                         }
-                     ],
-        "tags":  [
-                     "ランキング",
-                     "演出"
-                 ],
-        "dependencies":  [
-
-                         ],
-        "images":  [
-                       {
-                           "thumbnail":  "https://raw.githubusercontent.com/vramwiz/SYNC_Ranking/main/Sample/presets.png"
-                       },
-                       {
-                           "thumbnail":  "https://raw.githubusercontent.com/vramwiz/SYNC_Ranking/main/Sample/aspect-ratios.png"
-                       }
-                   ],
-        "installer":  {
-                          "source":  {
-                                         "direct":  null,
-                                         "github":  {
-                                                        "owner":  "vramwiz",
-                                                        "repo":  "SYNC_Ranking",
-                                                        "pattern":  "^SYNC_Ranking\\.zip$"
-                                                    }
-                                     },
-                          "install":  [
-                                          {
-                                              "action":  "download"
-                                          },
-                                          {
-                                              "action":  "extract"
-                                          },
-                                          {
-                                              "action":  "copy",
-                                              "from":  "{tmp}/SYNC_Ranking",
-                                              "to":  "{pluginsDir}/SYNC_Ranking"
-                                          }
-                                      ],
-                          "uninstall":  [
-                                            {
-                                                "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_Ranking/SYNC_Ranking.auf2"
-                                            },
-                                            {
-                                                "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_Ranking/README.md"
-                                            },
-                                            {
-                                                "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_Ranking/LICENSE"
-                                            },
-                                            {
-                                                "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_Ranking/COMPONENT_NOTICES.md"
-                                            }
-                                        ]
-                      },
-        "version":  [
-                        {
-                            "version":  "v1.0.0",
-                            "release_date":  "2026-11-30",
-                            "file":  [
-                                         {
-                                             "path":  "{pluginsDir}/SYNC_Ranking/SYNC_Ranking.auf2",
-                                             "XXH3_128":  "25532b3b2ec2730714921f64bcc8b722"
-                                         }
-                                     ]
-                        }
-                    ]
-    }
+  {
+    "id": "VRAMWIZ.SYNC_Ranking",
+    "name": "ランキング演出",
+    "type": "フィルタプラグイン",
+    "summary": "文字や画像を使い、動画の中でランキングを順位ごとに発表",
+    "description": "https://raw.githubusercontent.com/vramwiz/SYNC_Ranking/main/README.md",
+    "author": "VRAMの魔術師",
+    "repoURL": "https://github.com/vramwiz/SYNC_Ranking/",
+    "licenses": [
+      {
+        "type": "GPL-3.0-only",
+        "isCustom": false,
+        "copyrights": [
+          {
+            "years": "2026",
+            "holder": "VRAMの魔術師"
+          }
+        ],
+        "licenseBody": null
+      }
+    ],
+    "tags": [
+      "ランキング",
+      "演出"
+    ],
+    "dependencies": [],
+    "images": [
+      {
+        "thumbnail": "https://raw.githubusercontent.com/vramwiz/SYNC_Ranking/main/Sample/presets.png"
+      },
+      {
+        "thumbnail": "https://raw.githubusercontent.com/vramwiz/SYNC_Ranking/main/Sample/aspect-ratios.png"
+      }
+    ],
+    "installer": {
+      "source": {
+        "direct": null,
+        "github": {
+          "owner": "vramwiz",
+          "repo": "SYNC_Ranking",
+          "pattern": "^SYNC_Ranking\\.zip$"
+        }
+      },
+      "install": [
+        {
+          "action": "download"
+        },
+        {
+          "action": "extract"
+        },
+        {
+          "action": "copy",
+          "from": "{tmp}/SYNC_Ranking",
+          "to": "{pluginsDir}/SYNC_Ranking"
+        }
+      ],
+      "uninstall": [
+        {
+          "action": "delete",
+          "path": "{pluginsDir}/SYNC_Ranking/SYNC_Ranking.auf2"
+        },
+        {
+          "action": "delete",
+          "path": "{pluginsDir}/SYNC_Ranking/README.md"
+        },
+        {
+          "action": "delete",
+          "path": "{pluginsDir}/SYNC_Ranking/LICENSE"
+        },
+        {
+          "action": "delete",
+          "path": "{pluginsDir}/SYNC_Ranking/COMPONENT_NOTICES.md"
+        }
+      ]
+    },
+    "version": [
+      {
+        "version": "v1.0.0",
+        "release_date": "2026-11-30",
+        "file": [
+          {
+            "path": "{pluginsDir}/SYNC_Ranking/SYNC_Ranking.auf2",
+            "XXH3_128": "25532b3b2ec2730714921f64bcc8b722"
+          }
+        ]
+      },
+      {
+        "version": "v1.0.1",
+        "release_date": "2026-12-09",
+        "file": [
+          {
+            "path": "{pluginsDir}/SYNC_Ranking/SYNC_Ranking.auf2",
+            "XXH3_128": "ae74143b16abd391ea9aa54096ad11ed"
+          }
+        ]
+      }
+    ]
+  }
 ]

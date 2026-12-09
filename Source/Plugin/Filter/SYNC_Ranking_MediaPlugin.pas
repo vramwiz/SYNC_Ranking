@@ -9,7 +9,7 @@ interface
 uses AviUtl2FilterTypes;
 
 const
-  RANKING_REQUIRED_VERSION = 2011600;
+  RANKING_REQUIRED_VERSION = 2012100;
 
 function GetRankingMediaTable: PFILTER_PLUGIN_TABLE;
 
@@ -103,7 +103,7 @@ begin
   if not Registered then
   begin
     SetupPluginTable(FILTER_FLAG_VIDEO or FILTER_FLAG_INPUT or FILTER_FLAG_USERDATA,
-      'ランキング演出', 'SYNC', 'ランキング演出 / SYNC_Ranking v1.0.0', ProcVideo, nil);
+      'ランキング演出', 'SYNC', 'ランキング演出 / SYNC_Ranking v1.0.1', ProcVideo, nil);
     RegisterRankingParameters;
     GetPluginTable^.Func_Create := CreateSession;
     GetPluginTable^.Func_Destroy := DestroySession;

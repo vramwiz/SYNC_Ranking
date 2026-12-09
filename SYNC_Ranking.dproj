@@ -97,7 +97,6 @@
         <DCCReference Include="Source\Common\Ranking_Marks.pas"/>
         <DCCReference Include="Source\Common\Ranking_Design.pas"/>
         <DCCReference Include="Source\Common\Ranking_Renderer.pas"/>
-        <DCCReference Include="Source\Plugin\Filter\Ranking_FontForm.pas"/>
         <DCCReference Include="Source\Plugin\Filter\Ranking_DataForm.pas"/>
         <DCCReference Include="Source\Plugin\Filter\Ranking_Parameters.pas"/>
         <DCCReference Include="Source\Plugin\Filter\SYNC_Ranking_MediaPlugin.pas"/>

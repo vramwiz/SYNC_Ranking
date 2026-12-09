@@ -4,7 +4,7 @@
 
 - コピー元は `D:\DelphiProg\MyApp\SYNC_WeatherFX`。本番は `SYNC_Ranking.dproj` / `SYNC_Ranking.auf2` の1つ。グループは「SYNC」、登録名は「ランキング演出」。メディアオブジェクトの初期画像として非乗算 RGBA をホストへ渡す。
 - 操作は [README.md](README.md)、開発仕様は [docs/SPECIFICATION.md](docs/SPECIFICATION.md) を参照する。
-- 共通化した基盤は Delphi のビルド設定、SDK 型定義、設定項目登録処理、リソース、ライセンス。フォント選択の画面は SYNC_Headline 由来。
+- 共通化した基盤は Delphi のビルド設定、SDK 型定義、設定項目登録処理、リソース、ライセンス。v1.0.1 から書体選択は AviUtl2 2.1.21 以降の標準 `FILTER_ITEM_FONT` を使用する。旧フォームとボタンは削除し、旧版の非表示項目 `フォント名` は互換読み取りのために残す。
 
 ## ビルド
 

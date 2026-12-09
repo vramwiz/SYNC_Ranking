@@ -167,6 +167,14 @@ type
   // SDKの複数行テキスト項目。ポインターの配置は文字列項目と同じ。
   TFILTER_ITEM_TEXT = TFILTER_ITEM_STRING;
 
+  // AviUtl2 2.1.21 の FILTER_ITEM_FONT。Value はホスト所有の UTF-16 文字列。
+  PFILTER_ITEM_FONT = ^TFILTER_ITEM_FONT;
+  TFILTER_ITEM_FONT = record
+    ItemType: LPCWSTR;
+    Name: LPCWSTR;
+    Value: LPCWSTR;
+  end;
+
   // FILTER_ITEM_DATA<void>。Value とサイズはホスト所有。
   TFILTER_ITEM_DATA = record
     ItemType, Name: LPCWSTR;

@@ -15,7 +15,7 @@ function ReadRankingSettings: TRankingSettings;
 implementation
 
 uses System.Math, System.SysUtils, Winapi.Windows, AviUtl2FilterTypes, PluginFilterTable,
-  Ranking_Data, Ranking_DataForm, Ranking_FontForm;
+  Ranking_Data, Ranking_DataForm;
 
 type
   TChoice = (chPreset, chLayout, chOrder, chReveal, chPageMotion, chUnit, chBackground, chMark, chAspect);
@@ -55,9 +55,10 @@ var
   Groups, GroupEnds: array[TGroup] of TFILTER_ITEM_GROUP;
   MemoItem: TFILTER_ITEM_TEXT;
   JsonItem: TFILTER_ITEM_DATA;
-  TitleItem, FontItem, UnitItem: TFILTER_ITEM_STRING;
+  TitleItem, LegacyFontItem, UnitItem: TFILTER_ITEM_STRING;
+  FontPicker: TFILTER_ITEM_FONT;
   HideFontItem: TFILTER_ITEM_HIDE_RULE;
-  PresetButton, FontButton, ImageButton: TFILTER_ITEM_BUTTON;
+  PresetButton, ImageButton: TFILTER_ITEM_BUTTON;
   RankItem, PageSizeItem, BackgroundOpacityItem: TFILTER_ITEM_TRACK;
   Sizes: array[TRankingText] of TFILTER_ITEM_TRACK;
   Colors: array[TRankingColor] of TFILTER_ITEM_COLOR;
@@ -93,7 +94,10 @@ begin
   Result.PageMotion := TRankingPageMotion(EnsureRange(Choices[chPageMotion].Value, 0,
     Ord(High(TRankingPageMotion))));
   Result.Appearance.Title := TextValue(TitleItem.Value);
-  Result.Appearance.Typeface := TextValue(FontItem.Value);
+  Result.Appearance.Typeface := TextValue(FontPicker.Value);
+  // 未選択の場合だけ旧版が保存した非表示の書体を使う。
+  if Result.Appearance.Typeface = '' then
+    Result.Appearance.Typeface := TextValue(LegacyFontItem.Value);
   if Result.Appearance.Typeface = '' then Result.Appearance.Typeface := DEFAULT_FONT;
   Result.Appearance.PointUnit := Trim(TextValue(UnitItem.Value));
   Result.Appearance.Aspect := TRankingAspect(EnsureRange(Choices[chAspect].Value, 0,
@@ -115,27 +119,6 @@ end;
 procedure EditError(const Text: string);
 begin
   MessageBoxW(GetActiveWindow, PWideChar(Text), 'ランキング演出', MB_OK or MB_ICONWARNING);
-end;
-
-procedure ChooseFont(Edit: PEDIT_SECTION; Obj: OBJECT_HANDLE; Effect, Item: PWideChar); cdecl;
-var
-  Target, Family, Original: string;
-  Text: UTF8String;
-begin
-  if (Edit = nil) or (Obj = nil) or (Effect = nil) or
-    not Assigned(Edit^.SetObjectItemValue) then Exit;
-  try
-    Target := Effect;
-    Original := TextValue(FontItem.Value);
-    if Original = '' then Original := DEFAULT_FONT;
-    Family := Original;
-    if not SelectRankingFont(Family) or (Family = Original) then Exit;
-    Text := UTF8String(Family);
-    if not Edit^.SetObjectItemValue(Obj, PWideChar(Target), FONT_ITEM_NAME, PAnsiChar(Text)) then
-      EditError('選択したフォントを保存できませんでした。');
-  except
-    on E: Exception do EditError('フォントを選択できませんでした。' + sLineBreak + E.Message);
-  end;
 end;
 
 procedure EditImages(Edit: PEDIT_SECTION; Obj: OBJECT_HANDLE; Effect, Item: PWideChar); cdecl;
@@ -277,8 +260,8 @@ begin
   AddGroup(GroupEnds[grStyle], '', 0);
 
   AddGroup(Groups[grType], 'フォント・文字サイズ', 0);
-  AddButton(FontButton, 'フォント選択', ChooseFont);
-  AddString(FontItem, FONT_ITEM_NAME, DEFAULT_FONT);
+  AddFont(FontPicker, 'フォント', '');
+  AddString(LegacyFontItem, FONT_ITEM_NAME, DEFAULT_FONT);
   AddAlwaysHideRule(HideFontItem, FONT_ITEM_NAME);
   for var Role := Low(TRankingText) to High(TRankingText) do
     AddTrack(Sizes[Role], SIZE_NAMES[Role], Settings.Appearance.Sizes[Role], 8, 180, 1);

@@ -194,6 +194,7 @@ begin
   Check(NativeUInt(@@Edit.FindEffect) - NativeUInt(@Edit) = 50 * SizeOf(Pointer), 'FindEffect offset');
   Check(NativeUInt(@@Edit.SetEffectDataValue) - NativeUInt(@Edit) = 71 * SizeOf(Pointer), 'SetEffectDataValue offset');
   Check(SizeOf(TFILTER_ITEM_DATA) = 32, 'Data item size');
+  Check(SizeOf(TFILTER_ITEM_FONT) = 3 * SizeOf(Pointer), 'Font item size');
   Items := PItemArray(Table^.Items);
   for var I := 0 to High(Items^) do
   begin
@@ -206,6 +207,9 @@ begin
       InputItems.Add(Name, Items^[I]);
     end;
   end;
+  Check(not InputItems.ContainsKey('フォント選択'), 'Legacy font button still registered');
+  Check(string(PItemHead(InputItems['フォント'])^.Kind) = 'font', 'Native font item type');
+  Check(string(PItemHead(InputItems['フォント名'])^.Kind) = 'string', 'Legacy font storage type');
   Check(PSelect(InputItems['画面比率'])^.Value = 0, 'Default aspect did not follow the scene');
   Track := PFILTER_ITEM_TRACK(InputItems['順位']);
   Check((Track^.Value = 1) and SameValue(Track^.Step, 0.01, 0.00001), 'Rank defaults');
@@ -548,6 +552,27 @@ begin
   Check(Same(Partial, RenderAt(10.75)), 'Portrait transition changed after seeking');
 end;
 
+procedure CheckFontSelection;
+var
+  Native: PFILTER_ITEM_FONT;
+  Legacy: PFILTER_ITEM_STRING;
+  Baseline, Alternate: TPixels;
+begin
+  Native := PFILTER_ITEM_FONT(InputItems['フォント']);
+  Legacy := PFILTER_ITEM_STRING(InputItems['フォント名']);
+  Baseline := RenderAt(1);
+  try
+    Legacy^.Value := 'MS Mincho';
+    Alternate := RenderAt(1);
+    Check(not Same(Baseline, Alternate), 'Empty native selection ignored the legacy font');
+    Native^.Value := 'Yu Gothic UI';
+    Check(Same(Baseline, RenderAt(1)), 'Native selection did not override the legacy font');
+  finally
+    Native^.Value := '';
+    Legacy^.Value := 'Yu Gothic UI';
+  end;
+end;
+
 procedure Run;
 var
   Module: HMODULE;
@@ -569,8 +594,8 @@ begin
     GetVersion := GetProcAddress(Module, 'RequiredVersion');
     Check(Assigned(Initialize) and Assigned(Uninitialize) and Assigned(GetTable) and
       Assigned(GetVersion), 'Missing exports');
-    Check((GetVersion = 2011600) and (Initialize(2011500) = 0) and
-      (Initialize(2011600) = 1), 'Version or initialization check failed');
+    Check((GetVersion = 2012100) and (Initialize(2012000) = 0) and
+      (Initialize(2012100) = 1), 'Version or initialization check failed');
     try
       Table := GetTable;
       Check(Table <> nil, 'No filter table');
@@ -586,6 +611,7 @@ begin
         Video.UserData := Table^.Func_Create(1001);
         Check(Video.UserData <> nil, 'Session initialization');
         try
+          CheckFontSelection;
           CheckRendering;
           WritePresetPreviews;
           CheckAspectRendering;
